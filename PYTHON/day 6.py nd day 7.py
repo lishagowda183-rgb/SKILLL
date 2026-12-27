@@ -171,3 +171,6 @@ quantity_update = int(input(f"Enter the quantity of {new_product}: "))
 remove_product = input("Enter the name of the product to remove: ")
 search_product = input("Enter the name of the product to search: ")
 print("Total stock quantity:", sum(inventory.values()))
+
+
+# day 7 (week1 revision)
