@@ -6,7 +6,6 @@ greet("lisha")
 #Program 2 – Square and cube
 def square(num):
     return num ** 2
-
 def cube(num):
     return num ** 3
 cube(3)

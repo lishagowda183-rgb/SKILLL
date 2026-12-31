@@ -1,0 +1,109 @@
+#Create lambda functions for addition, subtraction, multiplication and division.
+from turtle import st
+
+
+num1=4
+num2 = 5
+add = lambda num1 , num2 : num1+num2
+sub = lambda num1 , num2 : num1-num2
+mul = lambda num1, num2 : num1*num2
+div = lambda num1,num2 : num1/num2
+print(add(num1, num2))
+print(sub(num1,num2))
+print(mul(num1,num2))
+print(div(num1,num2))
+
+#Square every number using map()
+nums = [2, 3, 4, 5, 6]
+result = list(map(lambda num: num ** 2, nums))
+print(result)
+
+#Filter even numbers
+nums = [2,44,6,6,78,6,5,3]
+nums = [2, 44, 6, 6, 78, 6, 5, 3]
+result = list(filter(lambda num: num % 2 == 0, nums))
+print(result)
+
+#student numbering
+students = ["Lisha", "Asha", "Ravi", "Adarsh"]
+for i, student in enumerate(students, start=1):
+    print(i, student)
+
+
+# combine student details
+students = ["Lisha", "Asha", "Ravi", "Adarsh"]
+marks = [60, 32, 45, 80]
+stud_marks = list(zip(students, marks))
+print(stud_marks)
+
+# check student eligibilty
+marks = [60, 32, 45, 80, 2, 4, 30, 35]
+print("All passed:", all(mark >= 35 for mark in marks))
+print("Anyone passed:", any(mark >= 35 for mark in marks))
+
+#Sort name by length
+names = ["Programming","AI","Python","Devolper"]
+result = sorted(names,key=len)
+print(result)
+
+#sort students by marks 
+students = [
+    ("Lisha", 90),
+    ("Asha", 85),
+    ("Ravi", 32),
+    ("Adarsh", 98)
+]
+result = sorted(students, key=lambda student: student[1], reverse=True)
+print(result)
+
+#increment
+counter = 0 
+def increment():
+    global counter
+    counter += 1
+increment()
+increment()
+increment()
+print(counter)
+
+#non local counter
+def outer():
+    count = 0
+    def inner():
+        nonlocal count
+        count += 1
+    inner()
+    inner()
+    return count
+print(outer())
+
+# Global variable update
+count = 10
+def update():
+    global count
+    count += 5
+update()
+print(count)
+
+# Combine filter(), map() and sorted()
+numbers = [5, 12, 3, 20, 8, 15, 2]
+filtered = list(filter(lambda x: x > 10, numbers))
+squared = list(map(lambda x: x ** 2, filtered))
+result = sorted(squared, reverse=True)
+print(result)
+
+# Student Result Analyzer
+students = [
+    ("Lisha", 90),
+    ("Asha", 45),
+    ("Ravi", 75),
+    ("Adarsh", 95),
+    ("Kiran", 30)
+]
+passed = list(filter(lambda student: student[1] >= 50, students))
+names = list(map(lambda student: student[0], passed))
+sorted_students = sorted(passed, key=lambda student: student[1], reverse=True)
+print("Passed students:", passed)
+print("Passed student names:", names)
+print("Sorted students:", sorted_students)
+
